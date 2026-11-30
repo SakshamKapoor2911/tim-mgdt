@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-11-29T16:50:55.711787"
+    "timestamp": "2026-11-30T21:01:49.135915"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -46,35 +46,39 @@
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
       {
-        "title": "From Observation to Explanation: Mechanistic Interpretability of LLM-Generated Code for Principled Repair",
-        "published_date": "2026-11-19",
+        "title": "iLens: Decoding and Editing Large Language and Vision-Language Model Representations through Isolated Computation",
+        "published_date": "2026-11-26",
         "authors": [
-          "Musfiqur Rahman"
+          "Mohammadali Banayeeanzade",
+          "Hosein Hasani",
+          "Reihaneh Zohrabi",
+          "Mahdieh Soleymani Baghshah"
         ],
-        "summary": "Large language models (LLMs) have transformed software development, yet our understanding of how they generate code remains critically underdeveloped. We address this gap by triangulating evidence across three layers. Longitudinally, autonomous agent-attributed code is statistically indistinguishable from human code under a semantic modification definition (HR = 1.019, p = 0.490), yet attracts disproportionately corrective modifications in production (49.1% vs 37.9% human baseline). This finding demands a causal explanation. Empirically, existing benchmarks overestimate LLM capabilities: models that achieve 84 to 89% correctness on synthetic tasks attain only 24 to 35% on real-world class-level code. Behaviourally, detection systems reveal puzzling asymmetries: GPT-3.5 is far more detectable than modern models (AUC-ROC = 0.96, a 27-point gap), even though modern models produce mutually similar code structures; yet no single feature reliably distinguishes AI-generated from human code at the class level, and the leading commercial detector achieves only 15 to 64% recall. Together, these findings raise a question that empirical studies cannot answer: why do LLMs generate code with these properties? This thesis proposes mechanistic interpretability, a causal token-level circuit tracing, as the bridge between empirical observation and principled correction. By identifying the transformer circuits responsible for detectable stylistic signatures, hallucination patterns, and systematic defects, we aim to drive an agentic repair framework that intervenes at the causal source of defects rather than patching surface symptoms.",
-        "url": "http://arxiv.org/abs/2611.28153v1"
+        "summary": "Readout tools play an important role in mechanistic interpretability by mapping intermediate transformer representations to interpretable concepts. Existing linear readouts may miss concepts recoverable through nonlinear computation, while unrestricted nonlinear decoding can retrieve additional information from other prompt positions. We introduce iLens, a training-free mechanistic interpretability tool for reading and editing concepts in intermediate transformer representations. By applying attention knockout to block access to other token representations in the remaining layers, iLens makes the readout depend only on the selected residual embedding while retaining the model's pretrained nonlinear transformations. This isolation strategy also supports targeted interventions that inject or suppress specified concepts through a regularized gradient update based on the first-order Taylor approximation of concept log-odds. Extensive experiments on five textual and five visual concept-decoding tasks across 18 LLMs, 12 LVLMs, and two unified vision models show that iLens improves Pass@10 and Confidence over baseline readouts, with target concepts often recoverable at earlier layers. Intervention experiments across LLMs, LVLMs, and unified vision models further demonstrate that iLens enables more effective concept editing than baseline methods.",
+        "url": "http://arxiv.org/abs/2611.36483v1"
       },
       {
-        "title": "Separating Interpretability and Reconstruction in Sparse Autoencoders",
-        "published_date": "2026-11-18",
+        "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+        "published_date": "2026-11-25",
         "authors": [
-          "Anh Tien Nguyen",
-          "Dimitris Samaras",
-          "Mahdi S. Hosseini"
+          "Neta Glazer",
+          "Hadas Orgad",
+          "Lenny Aharon",
+          "Ethan Fetaya"
         ],
-        "summary": "Sparse Autoencoders (SAEs) are effective tools for mechanistic interpretability by decomposing neural representations into sparse and interpretable features. However, a single sparse representation in traditional SAEs is responsible for both reconstruction fidelity and interpretability, which are not guaranteed to align. To separate these objectives, we propose DualSAE, a modular framework that augments standard SAEs with a plug-in Residual Branch. A standard SAE serves as the Sparse Branch, learning a sparse code that contains the dominant semantics of the input. The added Residual Branch models the non-semantic information omitted by the Sparse Branch. We ensure that the contributions of the two branches towards the overall reconstruction have minimal overlap through a decorrelation loss. We also adopt a two-stage training strategy that first stabilizes sparse representation learning before coupling with the Residual Branch. Across diverse encoder-SAE configurations on two vision datasets and two language corpora, DualSAE achieves mean relative improvements of approximately 29% in reconstruction fidelity and 34% in interpretability (measured by monosemanticity score). Moreover, with more interpretable representations, DualSAE yields consistent performance gains in the downstream applications of topic modeling, hypothesis generation, and LLM steering. Qualitative analysis further suggests that the Sparse Branch indeed preserves dominant semantic content, whereas the Residual Branch captures non-semantic information to improve reconstruction fidelity.",
-        "url": "http://arxiv.org/abs/2611.25165v2"
+        "summary": "A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted internal interventions. We localize components associated with creativity by predicting creativity metrics across established creativity benchmarks. We then intervene on these components and measure the resulting changes in factuality benchmarks. Across settings, we observe a component-level trade-off: selectively attenuating a small subset of creativity-linked components reduces creativity metrics while improving factual performance under fixed decoding. These results provide intervention-based evidence that internal computations supporting creative generation can also contribute to hallucination-prone behavior. We also observe strong alignment between creativity steering directions and hallucination-associated directions across models, providing complementary geometric evidence for a shared representational axis underlying this trade-off. Together, these findings suggest that the creativity-hallucination trade-off is not merely a behavioral phenomenon but a structural property of how these models internally represent and generate text.",
+        "url": "http://arxiv.org/abs/2611.35273v1"
       },
       {
-        "title": "Tracking Representations in LLM Reasoning Traces for Iterated Games",
-        "published_date": "2026-11-17",
+        "title": "Understanding Sparse Autoencoder Dictionary Size for Unlearning and Mechanistic Interpretability in LLMs",
+        "published_date": "2026-11-25",
         "authors": [
-          "Chaipat Tirapongprasert",
-          "Rajarshi Das",
-          "Parijat Dube"
+          "Amartya Hatua",
+          "Filip Cano",
+          "Badri Narayan Subudhi"
         ],
-        "summary": "Large language model (LLM) agents achieve state-of-the-art performance across domains through chain-of-thought (CoT) reasoning. Despite their ubiquitous use, little is understood about the relationship between the externalized trace and the model's actual computation. We address this by investigating how LLM agents make decisions in iterative games with incomplete information. Using a series of mechanistic interpretability techniques, we find that the model forms and iteratively revises an internal representation of the game throughout the CoT. Once the model prematurely commits to an incorrect belief, it rarely recovers. This failure is manifested in both the literal trace and the layer activations. Ultimately, as multi-agent systems are more prevalent, our work opens the door to a more focused diagnosis of their strategic reasoning errors. For illustrative purposes, we offer an interactive visualizer of our methodology on selected sample traces at https://interp-self.github.io/gametrace/",
-        "url": "http://arxiv.org/abs/2611.23403v1"
+        "summary": "Machine unlearning aims to remove targeted knowledge from language models while preserving retained capabilities. This paper studies how sparse autoencoder (SAE) design choices of dictionary size and layer placement affect SAE-guided unlearning and mechanistic interpretability. With task of ficticious unlearning for LLMs (TOFU) as our benchmark, we train SAEs across layers and dictionary sizes from 4K to 64K for GPT-2 Small, Medium, Large, and Llama 3.2 1B, then suppress features most specific to forget examples during inference. Results show that dictionary size has a scale-dependent effect: larger dictionaries substantially improve forget-retain selectivity in larger models, but provide little or no benefit for smaller models. This pattern aligns with interpretability measurements, where larger dictionaries reduce feature overlap in large models. Layer choice also affects unlearning, but no consistent cross-model pattern arises.",
+        "url": "http://arxiv.org/abs/2611.35253v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
