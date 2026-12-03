@@ -1,11 +1,155 @@
 {
   "metadata": {
-    "timestamp": "2026-12-02T05:35:23.200320"
+    "timestamp": "2026-12-03T10:01:51.813896"
   },
   "results": {
-    "\"transformer pruning\" OR \"LLM pruning\"": [],
-    "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [],
-    "\"lottery ticket hypothesis\" AND \"language models\"": [],
-    "\"activation patching\" OR \"causal tracing\"": []
+    "\"transformer pruning\" OR \"LLM pruning\"": [
+      {
+        "title": "AutoCompress: Automated Hardware-Guided Model Compression",
+        "published_date": "2026-11-05",
+        "authors": [
+          "Sheldon Liang",
+          "Ali Taghibakhshi",
+          "Saurav Muralidharan",
+          "Sharath Turuvekere Sreenivas",
+          "Ashwath Aithal",
+          "Pavlo Molchanov",
+          "Nima Tajbakhsh"
+        ],
+        "summary": "LLM pruning must preserve quality while meeting hardware- and workload-specific constraints on latency, throughput, and memory. Existing pruning workflows often target parameter counts, requiring practitioners to manually select model sizes that meet latency, throughput, and GPU memory limits. However, parameter count alone does not predict these metrics, which depend on the model architecture, workload, hardware, and serving engine. We introduce AutoCompress, a hardware-guided compression framework that directly incorporates such constraints into differentiable architecture search. AutoCompress jointly optimizes global and per-layer structure to produce heterogeneous architectures, guided by serving-engine cost models validated against end-to-end latency, throughput, and memory measurements. We evaluate AutoCompress on long-context local coding, batched datacenter serving, and latency-sensitive in-game interaction. Compared to the state-of-the-art Minitron pruning framework, AutoCompress improves average accuracy across eight benchmarks by 6.57, 2.35, and 0.57 percentage points on RTX 5070, RTX 5080, and H100, respectively. AutoCompress also compresses Nemotron 3.5 Super from 120B to 74B parameters for single-B200 BF16 serving at 128K context, retaining 95% of its mean benchmark score.",
+        "url": "http://arxiv.org/abs/2611.08290v1"
+      },
+      {
+        "title": "Rethinking LLM Pruning via Test-Time Scaling",
+        "published_date": "2026-10-31",
+        "authors": [
+          "Mingyang Song",
+          "Mao Zheng"
+        ],
+        "summary": "Structured pruning reduces the size of large language models, often at the cost of lower accuracy. Whether this decline reflects diminished reasoning capacity or greater difficulty in sampling correct solutions is less clear. We examine this question across expert, FFN and layer pruning on four mathematical and coding benchmarks, comparing original and pruned models through pass@k at matched sampling budgets. Even after substantial pruning, some models match or exceed the original model's reasoning coverage despite lower pass@1, and solve problems left unsolved in the original samples. Retaining broad coverage, however, does not mean that correct solutions remain easy to obtain. Under severe pruning, diverse generated chain-of-thought (CoT) traces can coexist with increased repetition and less reliable generation. As correct answers become harder to sample, the additional attempts can sharply increase total token use even when individual responses become shorter. This separation between coverage and sampling efficiency also clarifies expert-selection gains, as methods with markedly different pass@1 can solve the same problems at large budgets yet require different numbers of attempts to reach a common coverage target. Pruning should therefore be assessed by both the range of problems a model can still solve and the sampling cost of obtaining correct solutions.",
+        "url": "http://arxiv.org/abs/2611.01133v1"
+      },
+      {
+        "title": "The Fragility and Dynamics of LLM Pruning-Recovery Steps",
+        "published_date": "2026-10-11",
+        "authors": [
+          "Luis Frentzen Salim",
+          "Komang Rinartha",
+          "Chia-Chun Wu",
+          "Tran Van Nhiem",
+          "Lun-Wei Ku",
+          "Yung-Hui Li"
+        ],
+        "summary": "Structural pruning followed by a recovery stage is the standard recipe for compressing large language models (LLMs), yet the two stages are typically designed and tuned in isolation. In this work, we study how their interaction shapes the compressed model, sweeping ordering, the data that drives each stage, and the alignment of their training objectives. We find that instruction-following is the first capability to collapse under pruning, well before knowledge, reasoning, or core language modeling, and that much of the pruning in-domain loss is likely not knowledge loss but a domain-agnostic failure to respond coherently to the prompt. We find in our setting that in-domain data is the strongest pruning signal, whereas instruction-style data recovers the most. Stage order matters little, but only marginally. We further analyze how the importance ranking drifts before and after pruning. Together these results give practitioners a concrete recipe for composing pruning and recovery.",
+        "url": "http://arxiv.org/abs/2610.15574v1"
+      }
+    ],
+    "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
+      {
+        "title": "SteeringFrames: Innocuous Changes that Steer Multimodal Language Models",
+        "published_date": "2026-11-30",
+        "authors": [
+          "Sanzhar Bissenali",
+          "Raphi Kang",
+          "Georgia Gkioxari"
+        ],
+        "summary": "Content Warning: this research paper includes hostile or harmful model outputs. Multimodal Large Language Models (MLLMs) extend LLMs to vision and audio, but these continuous input channels also expose them to adversarial attacks. We show that tools from mechanistic interpretability can be used to build targeted, innocuous perturbations that steer MLLM behavior. We introduce *SteeringFrames*, which encodes steering vectors into universal picture frames that change only an image's border and into short clips prepended to audio, pushing Vision and Audio LLMs toward compliant, evil, or sycophantic personas. Once trained, a frame or clip works zero-shot on unseen images and questions, with no access to model internals at inference. We evaluate on 9 Vision LLMs and 3 Audio LLMs from five model families. Compared with four prior attacks on vision-language models, ours achieves the highest average scores on jailbreaking benchmarks across three model families while altering the image the least. SteeringFrames can be trained to survive naive defenses such as blurring and compression, so removing it costs the defender accuracy on clean inputs. Beyond safety behaviors, magnifying the refusal direction with SteeringFrames cuts accuracy on visual question answering, audio question answering, and speech transcription by 95% on average. SteeringFrames also survives fine-tuning: a sandbagging frame trained on the base model makes its math and coding checkpoints quietly underperform, lowering accuracy by 21-39 points.",
+        "url": "http://arxiv.org/abs/2611.40293v1"
+      },
+      {
+        "title": "iLens: Decoding and Editing Large Language and Vision-Language Model Representations through Isolated Computation",
+        "published_date": "2026-11-26",
+        "authors": [
+          "Mohammadali Banayeeanzade",
+          "Hosein Hasani",
+          "Reihaneh Zohrabi",
+          "Mahdieh Soleymani Baghshah"
+        ],
+        "summary": "Readout tools play an important role in mechanistic interpretability by mapping intermediate transformer representations to interpretable concepts. Existing linear readouts may miss concepts recoverable through nonlinear computation, while unrestricted nonlinear decoding can retrieve additional information from other prompt positions. We introduce iLens, a training-free mechanistic interpretability tool for reading and editing concepts in intermediate transformer representations. By applying attention knockout to block access to other token representations in the remaining layers, iLens makes the readout depend only on the selected residual embedding while retaining the model's pretrained nonlinear transformations. This isolation strategy also supports targeted interventions that inject or suppress specified concepts through a regularized gradient update based on the first-order Taylor approximation of concept log-odds. Extensive experiments on five textual and five visual concept-decoding tasks across 18 LLMs, 12 LVLMs, and two unified vision models show that iLens improves Pass@10 and Confidence over baseline readouts, with target concepts often recoverable at earlier layers. Intervention experiments across LLMs, LVLMs, and unified vision models further demonstrate that iLens enables more effective concept editing than baseline methods.",
+        "url": "http://arxiv.org/abs/2611.36483v1"
+      },
+      {
+        "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+        "published_date": "2026-11-25",
+        "authors": [
+          "Neta Glazer",
+          "Hadas Orgad",
+          "Lenny Aharon",
+          "Ethan Fetaya"
+        ],
+        "summary": "A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted internal interventions. We localize components associated with creativity by predicting creativity metrics across established creativity benchmarks. We then intervene on these components and measure the resulting changes in factuality benchmarks. Across settings, we observe a component-level trade-off: selectively attenuating a small subset of creativity-linked components reduces creativity metrics while improving factual performance under fixed decoding. These results provide intervention-based evidence that internal computations supporting creative generation can also contribute to hallucination-prone behavior. We also observe strong alignment between creativity steering directions and hallucination-associated directions across models, providing complementary geometric evidence for a shared representational axis underlying this trade-off. Together, these findings suggest that the creativity-hallucination trade-off is not merely a behavioral phenomenon but a structural property of how these models internally represent and generate text.",
+        "url": "http://arxiv.org/abs/2611.35273v1"
+      }
+    ],
+    "\"lottery ticket hypothesis\" AND \"language models\"": [
+      {
+        "title": "BnBERT-iPET: Sparse Few-Shot Language Modeling for Bengali via Lottery Ticket Pruning",
+        "published_date": "2026-08-05",
+        "authors": [
+          "Sajib Hossain",
+          "Md Kamrus Samad",
+          "Anan Ghosh",
+          "Labib Imam Chowdhury",
+          "Nabeel Mohammed"
+        ],
+        "summary": "Deep neural networks have shown impressive success in NLP tasks owing to their complex structure and huge number of edges. Achieving state-of-the-art performance in natural language processing with a large pre-trained model such as BERT is expensive and time-consuming, carries a large carbon footprint, and is difficult to realize on machines with minimal computational capability. This creates a barrier to training complex models for resource-constrained languages such as Bengali. However, in a complex neural model, not all edges are equally impactful, and the contributions of some of them can be neglected. Pruning promises to reduce the memory footprint of regular networks, shorten the training time of ever-growing networks, and increase inference efficiency without sacrificing comparable performance. In this work, we introduce BnBERT-iPET, a sparse few-shot language modeling approach for Bengali, and experimentally show that a lightweight few-shot-learned language model retaining only 10% of the edges of an initial model such as BERT can perform neck and neck with much larger models on challenging tasks for a resource-constrained language such as Bengali. By learning from few shots through iterative pattern exploiting training and achieving 90% sparsity with the Lottery Ticket Hypothesis pruning technique, our pruned BnBERT-iPET model proves to be a tough competitor to state-of-the-art language models such as Bangla Electra, Indic-BERT, and XLM-RoBERTa on downstream tasks over standard benchmark datasets of the Bengali language.",
+        "url": "http://arxiv.org/abs/2608.05104v1"
+      },
+      {
+        "title": "Reinforcement Learning Fine-Tunes a Sparse Subnetwork in Large Language Models",
+        "published_date": "2025-07-23",
+        "authors": [
+          "Andrii Balashov"
+        ],
+        "summary": "Reinforcement learning (RL) is a key post-pretraining step for aligning large language models (LLMs) with complex tasks and human preferences. While it is often assumed that RL fine-tuning requires updating most of a model's parameters, we challenge this assumption with a surprising finding: RL fine-tuning consistently modifies only a small subnetwork (typically 5-30% of weights), leaving most parameters unchanged. We call this phenomenon RL-induced parameter update sparsity. It arises naturally, without any sparsity constraints or parameter-efficient tuning, and appears across multiple RL algorithms (e.g., PPO, DPO, SimPO, PRIME) and model families (e.g., OpenAI, Meta, and open-source LLMs). Moreover, the subnetworks updated by RL show substantial overlap across different seeds, datasets, and algorithms-far exceeding chance-suggesting a partially transferable structure in the pretrained model. We show that fine-tuning only this sparse subnetwork recovers full model performance and yields parameters nearly identical to the fully fine-tuned model. Our analysis suggests this sparsity emerges because RL operates near the model's original distribution, requiring only targeted changes. KL penalties, gradient clipping, and on-policy dynamics have limited effect on the sparsity pattern. These findings shed new light on how RL adapts models: not by shifting all weights, but by focusing training on a small, consistently updated subnetwork. This insight enables more efficient RL methods and reframes sparsity through the lens of the lottery ticket hypothesis.",
+        "url": "http://arxiv.org/abs/2507.17107v2"
+      },
+      {
+        "title": "KS-Lottery: Finding Certified Lottery Tickets for Multilingual Language Models",
+        "published_date": "2024-02-05",
+        "authors": [
+          "Fei Yuan",
+          "Chang Ma",
+          "Shuai Yuan",
+          "Qiushi Sun",
+          "Lei Li"
+        ],
+        "summary": "The lottery ticket hypothesis posits the existence of ``winning tickets'' within a randomly initialized neural network. Do winning tickets exist for LLMs in fine-tuning scenarios? How can we find such winning tickets? In this paper, we propose KS-Lottery, a method to identify a small subset of LLM parameters highly effective in multilingual fine-tuning. Our key idea is to use Kolmogorov-Smirnov Test to analyze the distribution shift of parameters before and after fine-tuning. We further theoretically prove that KS-Lottery can find the certified winning tickets in the embedding layer, fine-tuning on the found parameters is guaranteed to perform as well as full fine-tuning. Comparing KS-Lottery with other parameter-efficient tuning algorithms on translation tasks, the experimental results show that KS-Lottery finds a much smaller set of parameters for fine-tuning while achieving the comparable performance as full fine-tuning LLM. Surprisingly, we find that fine-tuning 18 tokens' embedding of LLaMA suffices to reach the fine-tuning translation performance~\\footnote{https://github.com/CONE-MT/KS-Lottery.}.",
+        "url": "http://arxiv.org/abs/2402.02801v2"
+      }
+    ],
+    "\"activation patching\" OR \"causal tracing\"": [
+      {
+        "title": "Seen but Overruled: Why Multimodal LLM Judges Miss Visual Errors and What Repairs Them",
+        "published_date": "2026-12-02",
+        "authors": [
+          "Shuyang Hou",
+          "Xuan Qi",
+          "Ting Ye",
+          "Simon Shaolei Du"
+        ],
+        "summary": "Multimodal LLM judges score model outputs and supply training rewards, yet they often reward fluent responses that contradict the image. Is such a judge blind to the contradiction, or does it see it and rule against it anyway? We answer in three steps. Measure: CrossExam, 5,713 quadruples, crosses two paired images with two responses, each true of exactly one image, so that a correct verdict must follow the image and a judge's scores split into visual evidence and a preference for one response; eleven open judges and four closed judges behind APIs each misjudge 37-84% of the quadruples, and in most of these the evidence has the right sign but a preference matches or outweighs it. Explain: in every open judge a linear read-out of the hidden state ranks the quadruples correctly more often than the judge's own verdict, by 6 to 41 points, and activation patching traces the image to the verdict: the claim tokens read it at mid-depth, ten attention heads carry it on, and late MLPs write it into the score together with the response preference that outweighs it. Repair: under one pointwise protocol, making the judge look harder, amplifying this route and reinforcement-learning debiasing do not repair it; re-reading its own state does. Fused with the score, a read-out fitted on the benchmark's counterfactual labels improves all six judges tested by 5.5 to 29.1 points (4.3 to 27.1 when ties are not counted as errors) and transfers to natural errors, and the same signal supports abstention with a risk guarantee in distribution.",
+        "url": "http://arxiv.org/abs/2612.03224v1"
+      },
+      {
+        "title": "Espalier: Sparse Causal Interfaces from Joint First-Order Geometry",
+        "published_date": "2026-11-30",
+        "authors": [
+          "August Willoughby"
+        ],
+        "summary": "Circuit discovery is conventionally evaluated by whether an ablated subgraph reproduces a behaviour on its own. Yet the machinery used to find circuits, including activation patching and its gradient-based approximations, measures something else: whether a retained set transmits a specified counterfactual change. We formalise transmission as a finite direct-mediation defect. Espalier scores sparse interfaces with the first-order limit of this defect, using the joint geometry of promptwise contribution vectors. On GPT-2 Small IOI and Acronym Prediction, Espalier has lower held-out direct-mediation point estimates than EAP, EAP-IG and AtP* in all 14 matched task-budget cells and than AtP in 13/14, with one identical-selection tie. The primary assay measures the target underlying Espalier's selection objective. Results on aggregate model distance are more mixed. Holding the contribution matrix and search fixed, retaining cross-candidate terms lowers held-out defect at 8/8 IOI and 8/9 Acronym budgets. The surrogate ranks finite defect across broad fixed-cardinality swap clouds ($\u03c1\\geq 0.988$ with anchors excluded). Among eight single-swap interfaces per task, 27 of 28 pair orderings agree, but even these interfaces span 3.5-4.0 times in calibration defect, leaving resolution of near ties open. Under IOI standalone mean ablation, Espalier ranks fifth of five selectors. Which criterion a discovery method should optimise, and which reference distribution operationalises it, is an empirical commitment rather than a definitional one.",
+        "url": "http://arxiv.org/abs/2612.00450v1"
+      },
+      {
+        "title": "Says Left, Reaches Right: Language and Action Diverge in a Hybrid VLA",
+        "published_date": "2026-11-30",
+        "authors": [
+          "Aadi Palnitkar",
+          "Dmytro Kurdydyk"
+        ],
+        "summary": "Interpretability methods can now read what a model will say before it says it. The Jacobian lens (J-lens) reads representations that its authors argue constitute a global workspace in LLMs. However, whether this workspace extends to physical action remains unclear. If a robot policy shares a workspace for words and actions, reading and editing its verbal representations should let us predict and steer its behavior. We test this in Galaxea G0.5, a vision-language-action model (VLA) that writes a plan, an arm token and discrete action tokens with shared weights in one decoding stream. Despite this architectural unification, editing what the lens reads changes the plan's stated side in 88% of plans naming one, yet redirects none of 35 reaches. By contrast, the recurrent memory of a prompt naming the other hand redirects 60% once the plan and arm tokens are forced to that side. Activation patching reveals that the plan's words depend primarily on attention, while action tokens depend on recurrent GatedDeltaNet (GDN) blocks. Notably, this verbal-motor dissociation is absent in G0.5's base model on a text task. Together, these findings challenge the assumption that reading what a robot policy would say reveals what it will do.",
+        "url": "http://arxiv.org/abs/2611.41640v1"
+      }
+    ]
   }
 }
