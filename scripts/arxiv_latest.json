@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-07T21:36:24.827056"
+    "timestamp": "2026-12-08T20:09:20.154621"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -46,6 +46,23 @@
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
       {
+        "title": "Knowledge Circuits for Knowledge Manipulation in Large Language Models",
+        "published_date": "2026-12-06",
+        "authors": [
+          "Yunzhi Yao",
+          "Ningyu Zhang",
+          "Buqiang Xu",
+          "Hao Deng",
+          "Xu Wang",
+          "Shumin Deng",
+          "Mengru Wang",
+          "Xiang Wang",
+          "Huajun Chen"
+        ],
+        "summary": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired by the 'FFN-as-memory' view have achieved promising results on single-hop factual editing. However, their edited knowledge often fails to generalize to downstream reasoning scenarios, particularly multi-hop questions that require the updated fact to be composed with other pieces of knowledge. In this paper, we study knowledge editing from a circuit-level perspective. We argue that factual knowledge should not be understood solely as localized FFN memories, but rather as computations supported by distributed circuits involving information extraction, routing, and integration. Our analysis of knowledge circuits reveals that FFN-centered editing methods may update local associations without ensuring that the new knowledge is accessible to the reasoning pathways that depend on it. Motivated by this finding, we propose CaKE+, a continual editing method that incorporates circuit-level constraints into the editing process. CaKE+ first constructs circuit-aware data aligned with the model's multi-hop reasoning procedure, and then identifies batch-level critical circuit components to guide constrained parameter updates. Experiments on continual editing benchmarks demonstrate that CaKE+ substantially improves the use of edited knowledge in multi-hop question answering, while maintaining locality and general capability preservation. These results indicate that mechanistic interpretability can serve not only as an analysis tool, but also as a principled basis for designing more reliable knowledge editing methods.",
+        "url": "http://arxiv.org/abs/2612.09775v1"
+      },
+      {
         "title": "SteeringFrames: Innocuous Changes that Steer Multimodal Language Models",
         "published_date": "2026-11-30",
         "authors": [
@@ -67,18 +84,6 @@
         ],
         "summary": "Readout tools play an important role in mechanistic interpretability by mapping intermediate transformer representations to interpretable concepts. Existing linear readouts may miss concepts recoverable through nonlinear computation, while unrestricted nonlinear decoding can retrieve additional information from other prompt positions. We introduce iLens, a training-free mechanistic interpretability tool for reading and editing concepts in intermediate transformer representations. By applying attention knockout to block access to other token representations in the remaining layers, iLens makes the readout depend only on the selected residual embedding while retaining the model's pretrained nonlinear transformations. This isolation strategy also supports targeted interventions that inject or suppress specified concepts through a regularized gradient update based on the first-order Taylor approximation of concept log-odds. Extensive experiments on five textual and five visual concept-decoding tasks across 18 LLMs, 12 LVLMs, and two unified vision models show that iLens improves Pass@10 and Confidence over baseline readouts, with target concepts often recoverable at earlier layers. Intervention experiments across LLMs, LVLMs, and unified vision models further demonstrate that iLens enables more effective concept editing than baseline methods.",
         "url": "http://arxiv.org/abs/2611.36483v1"
-      },
-      {
-        "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
-        "published_date": "2026-11-25",
-        "authors": [
-          "Neta Glazer",
-          "Hadas Orgad",
-          "Lenny Aharon",
-          "Ethan Fetaya"
-        ],
-        "summary": "A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted internal interventions. We localize components associated with creativity by predicting creativity metrics across established creativity benchmarks. We then intervene on these components and measure the resulting changes in factuality benchmarks. Across settings, we observe a component-level trade-off: selectively attenuating a small subset of creativity-linked components reduces creativity metrics while improving factual performance under fixed decoding. These results provide intervention-based evidence that internal computations supporting creative generation can also contribute to hallucination-prone behavior. We also observe strong alignment between creativity steering directions and hallucination-associated directions across models, providing complementary geometric evidence for a shared representational axis underlying this trade-off. Together, these findings suggest that the creativity-hallucination trade-off is not merely a behavioral phenomenon but a structural property of how these models internally represent and generate text.",
-        "url": "http://arxiv.org/abs/2611.35273v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
@@ -120,6 +125,18 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "Do LLM Agents Know When They Will Fail? Probing Trajectory-Level Outcome Signals in Interactive Decision-Making",
+        "published_date": "2026-12-06",
+        "authors": [
+          "Kamal Sherawat",
+          "Sheng Liu",
+          "Morteza Ziyadi",
+          "Ming Jin"
+        ],
+        "summary": "Large language models deployed as interactive agents make sequences of decisions in stateful environments. Whether they internally represent how a trajectory will end remains unknown. We show that they do. What is decodable depends on how success and failure are organized in activation space, not on model capability or scale. We probe the residual stream of five models from two families (7B to 72B) on WebShop and ALFWorld trajectories, selecting layers on held-out data and scoring outcomes per trajectory. A centroid-difference probe reaches AUROC 0.577 to 0.851 across all ten model-environment combinations. Layer-0 embeddings stay near chance, so the signal is computed by the model, not inherited from the prompt. A five-part confound protocol rules out prompt length, action identity, task memorization, and task difficulty; under an independent difficulty measure the signal survives stratification into easy, medium, and hard terciles. It emerges within the first three decision steps and follows a severity gradient that holds across models: exploration failures are easiest to detect, near-misses hardest. Activation patching then asks what this representation is for. Substituting a successful trajectory's hidden state into a failing episode and replaying it live in the environment never improves final reward, at either patching scale. The outcome representation behaves as a distributed summary of what the agent has done, not a control variable the agent can steer.",
+        "url": "http://arxiv.org/abs/2612.09388v1"
+      },
+      {
         "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
         "published_date": "2026-12-03",
         "authors": [
@@ -151,18 +168,6 @@
         ],
         "summary": "Time-series foundation models (TSFMs) report strong zero-shot forecasting performance, but where they store factual associations internally that drive a particular forecast, and whether the association can be corrected after a malicious attack are open questions. While these models are increasingly deployed in industrial settings such as power grids, traffic and finance, they remain vulnerable to careful backdoor injections inducing catastrophic operational hazards. To address this, we introduce TS-Edit, a novel model editing framework for adversarial defense in TSFMs. We extend model interpretability approaches built for language models such as causal tracing, ROME, sequential ROME and MEMIT on TimesFM 2.5, a decoder-only transformer model and evaluate the framework on popular time-series benchmarks. We use masked white-box attacks (FGSM, BIM and PGD) to corrupt a single segment of the context window; causal tracing then localizes the damage across various MLP layers and a closed-form rank-one update to the identified feed-forward weight then repairs the corrupted forecast. For instance, a single ROME edit after PGD on UCI Electricity reduces the corrupted-forecast NRMSE by 38.5x, with clean-input specificity drift on the order of 10^-4. Reusing the same PGD-localized layer for BIM and FGSM (cross-attack transfer) repairs those attacks by 12.2x and 1.2x respectively, and consistent results across datasets. Subsequent iterative editing exposes a restoration-versus-specificity trade-off. Sequential ROME gives the most consistent restoration across attacks, whereas MEMIT attains both the lowest error and the lowest specificity under the strongest attack, PGD. In every case the clean-input drift remains negligible. Together, these results demonstrate that both the key-value memory interpretation of feed-forward layers and their localized editability can extend beyond language models.",
         "url": "http://arxiv.org/abs/2612.04835v1"
-      },
-      {
-        "title": "Seen but Overruled: Why Multimodal LLM Judges Miss Visual Errors and What Repairs Them",
-        "published_date": "2026-12-02",
-        "authors": [
-          "Shuyang Hou",
-          "Xuan Qi",
-          "Ting Ye",
-          "Simon Shaolei Du"
-        ],
-        "summary": "Multimodal LLM judges score model outputs and supply training rewards, yet they often reward fluent responses that contradict the image. Is such a judge blind to the contradiction, or does it see it and rule against it anyway? We answer in three steps. Measure: CrossExam, 5,713 quadruples, crosses two paired images with two responses, each true of exactly one image, so that a correct verdict must follow the image and a judge's scores split into visual evidence and a preference for one response; eleven open judges and four closed judges behind APIs each misjudge 37-84% of the quadruples, and in most of these the evidence has the right sign but a preference matches or outweighs it. Explain: in every open judge a linear read-out of the hidden state ranks the quadruples correctly more often than the judge's own verdict, by 6 to 41 points, and activation patching traces the image to the verdict: the claim tokens read it at mid-depth, ten attention heads carry it on, and late MLPs write it into the score together with the response preference that outweighs it. Repair: under one pointwise protocol, making the judge look harder, amplifying this route and reinforcement-learning debiasing do not repair it; re-reading its own state does. Fused with the score, a read-out fitted on the benchmark's counterfactual labels improves all six judges tested by 5.5 to 29.1 points (4.3 to 27.1 when ties are not counted as errors) and transfers to natural errors, and the same signal supports abstention with a risk guarantee in distribution.",
-        "url": "http://arxiv.org/abs/2612.03224v1"
       }
     ]
   }
