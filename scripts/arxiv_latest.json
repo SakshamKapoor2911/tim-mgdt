@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-11T01:19:53.478349"
+    "timestamp": "2026-12-12T01:19:34.719254"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -18,7 +18,7 @@
           "Merouane Abdelkader Debbah"
         ],
         "summary": "Post-training pruning reduces the inference cost of large language models without retraining. Most existing methods prune each linear layer in isolation,overlooking errors propagated from previously pruned layers and errors introduced when projections involved in the same attention operation are pruned independently.We present CoPE, which formulates post-training pruning as a sequence of dependent sparse projections. Each projection is defined by a corrected target and two curvature matrices constructed from the model pruned so far, allowing propagated and coupled errors to be expressed within the same sparse reconstruction objective. For propagated errors, CoPE estimates the inherited output residual from paired dense and progressively pruned streams and uses it to shift the projection target before mask selection. For coupled errors, CoPE first prunes one projection. It then uses the pruned projection to set the target and curvature for pruning its partner against the dense output of the complete attention operation.Across OPT and LLaMA models, integrating CoPE into Wanda, SparseGPT, and OBR improves performance under both unstructured and semi-structured sparsity, reducing perplexity by up to 46% while retaining practical post-training efficiency. These results extend layer-wise pruning beyond isolated weight reconstruction by correcting errors across sequential pruning steps and interdependent attention operations.",
-        "url": "http://arxiv.org/abs/2612.14972v1"
+        "url": "http://arxiv.org/abs/2612.14972v2"
       },
       {
         "title": "Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning",
@@ -49,6 +49,15 @@
       }
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
+      {
+        "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
+        "published_date": "2026-12-10",
+        "authors": [
+          "Niki van Stein"
+        ],
+        "summary": "Large language models made it possible to design metaheuristics automatically. These automated algorithm design methods use these language models as a black-box variation operator. Unlike classical evolutionary operators, we do not know what information it uses or how to control it. In this work, we open this operator with mechanistic interpretability, reading and editing the model's activations while it generates optimization heuristics. We investigate what it knows, what it listens to and how to control it. We can read from the model's state of the code it writes, if a generated algorithm will crash or not (AUROC 0.85) and this transfers to an unseen problem. We also show that the models do not act on the score of a single parent, they mostly follow the parent code and the error trace in the prompt. Finally, we propose to steer the language model mechanistically to generate either more exploration or exploitation focused algorithms. Steering towards exploitation narrows the design space and lowers performance on MA-BBOB (-0.19 AOCC), while exploring after an unsteered start improves it. Which steering strength and direction help depends on the problem. Steering gives us a continuous parameter to control next to the prompt and the temperature.",
+        "url": "http://arxiv.org/abs/2612.16837v1"
+      },
       {
         "title": "Do Internal Representations Reveal Hallucinations? Predictive, Geometric, and Intervention Evidence Across LLMs",
         "published_date": "2026-12-07",
@@ -82,17 +91,6 @@
         ],
         "summary": "Knowledge editing aims to update the factual knowledge of large language models (LLMs) without full retraining, while preserving unrelated knowledge and general capabilities. Recent methods inspired by the 'FFN-as-memory' view have achieved promising results on single-hop factual editing. However, their edited knowledge often fails to generalize to downstream reasoning scenarios, particularly multi-hop questions that require the updated fact to be composed with other pieces of knowledge. In this paper, we study knowledge editing from a circuit-level perspective. We argue that factual knowledge should not be understood solely as localized FFN memories, but rather as computations supported by distributed circuits involving information extraction, routing, and integration. Our analysis of knowledge circuits reveals that FFN-centered editing methods may update local associations without ensuring that the new knowledge is accessible to the reasoning pathways that depend on it. Motivated by this finding, we propose CaKE+, a continual editing method that incorporates circuit-level constraints into the editing process. CaKE+ first constructs circuit-aware data aligned with the model's multi-hop reasoning procedure, and then identifies batch-level critical circuit components to guide constrained parameter updates. Experiments on continual editing benchmarks demonstrate that CaKE+ substantially improves the use of edited knowledge in multi-hop question answering, while maintaining locality and general capability preservation. These results indicate that mechanistic interpretability can serve not only as an analysis tool, but also as a principled basis for designing more reliable knowledge editing methods.",
         "url": "http://arxiv.org/abs/2612.09775v1"
-      },
-      {
-        "title": "SteeringFrames: Innocuous Changes that Steer Multimodal Language Models",
-        "published_date": "2026-11-30",
-        "authors": [
-          "Sanzhar Bissenali",
-          "Raphi Kang",
-          "Georgia Gkioxari"
-        ],
-        "summary": "Content Warning: this research paper includes hostile or harmful model outputs. Multimodal Large Language Models (MLLMs) extend LLMs to vision and audio, but these continuous input channels also expose them to adversarial attacks. We show that tools from mechanistic interpretability can be used to build targeted, innocuous perturbations that steer MLLM behavior. We introduce *SteeringFrames*, which encodes steering vectors into universal picture frames that change only an image's border and into short clips prepended to audio, pushing Vision and Audio LLMs toward compliant, evil, or sycophantic personas. Once trained, a frame or clip works zero-shot on unseen images and questions, with no access to model internals at inference. We evaluate on 9 Vision LLMs and 3 Audio LLMs from five model families. Compared with four prior attacks on vision-language models, ours achieves the highest average scores on jailbreaking benchmarks across three model families while altering the image the least. SteeringFrames can be trained to survive naive defenses such as blurring and compression, so removing it costs the defender accuracy on clean inputs. Beyond safety behaviors, magnifying the refusal direction with SteeringFrames cuts accuracy on visual question answering, audio question answering, and speech transcription by 95% on average. SteeringFrames also survives fine-tuning: a sandbagging frame trained on the base model makes its math and coding checkpoints quietly underperform, lowering accuracy by 21-39 points.",
-        "url": "http://arxiv.org/abs/2611.40293v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
@@ -134,6 +132,16 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models",
+        "published_date": "2026-12-10",
+        "authors": [
+          "Siyi Tang",
+          "Lei Zhang"
+        ],
+        "summary": "Efficient World Action Models (WAMs) generate robot actions from predictive representations without explicitly generating future video during inference, yet remain vulnerable to human imperceptible visual perturbations. Prior work reveals such vulnerability, but it remains unclear how attack-induced internal changes lead to action prediction errors. To bridge this gap, we propose ResWAM, a causal tracing method that tends to unveil the internal changes in efficient WAMs caused by adversarial attack. Specifically, we identify and locate key internal states through causal interventions, and restore the states via the proposed residual component analysis consisting of residual projection and residual removal. Extensive experiments show that restoring the key internal states identified by ResWAM significantly reduces action error, and removing only residual components is comparable to full restoration of these states in FastWAM and LightWAM. Closed-loop evaluation further indicates that key internal states restoration via residual components removal enable successful task execution under attacks, while a limitation is observed in the long-horizon setting, i.e., substantial action error reduction during execution do not always translate into task success. These findings provide causal insights into WAM robustness under visual adversarial perturbations.",
+        "url": "http://arxiv.org/abs/2612.16481v1"
+      },
+      {
         "title": "This Person Does Not Exist: Synthetic-Subject Augmentation for Cross-Subject EEG Decoding",
         "published_date": "2026-12-07",
         "authors": [
@@ -157,27 +165,6 @@
         ],
         "summary": "Large language models deployed as interactive agents make sequences of decisions in stateful environments. Whether they internally represent how a trajectory will end remains unknown. We show that they do. What is decodable depends on how success and failure are organized in activation space, not on model capability or scale. We probe the residual stream of five models from two families (7B to 72B) on WebShop and ALFWorld trajectories, selecting layers on held-out data and scoring outcomes per trajectory. A centroid-difference probe reaches AUROC 0.577 to 0.851 across all ten model-environment combinations. Layer-0 embeddings stay near chance, so the signal is computed by the model, not inherited from the prompt. A five-part confound protocol rules out prompt length, action identity, task memorization, and task difficulty; under an independent difficulty measure the signal survives stratification into easy, medium, and hard terciles. It emerges within the first three decision steps and follows a severity gradient that holds across models: exploration failures are easiest to detect, near-misses hardest. Activation patching then asks what this representation is for. Substituting a successful trajectory's hidden state into a failing episode and replaying it live in the environment never improves final reward, at either patching scale. The outcome representation behaves as a distributed summary of what the agent has done, not a control variable the agent can steer.",
         "url": "http://arxiv.org/abs/2612.09388v1"
-      },
-      {
-        "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
-        "published_date": "2026-12-03",
-        "authors": [
-          "Pengyu Yan",
-          "Yichen Zhu",
-          "Kaixuan Wang",
-          "Zecong Tang",
-          "Shaojia Xing",
-          "Yechi Liu",
-          "Haoran Li",
-          "Lingyi Meng",
-          "Songkai Cheng",
-          "Tianjian Gao",
-          "Bolin Zhang",
-          "Ping Luo",
-          "Yu Zhang"
-        ],
-        "summary": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-language models (VLMs) during pretraining, giving rise to the vision-language-action (VLA) paradigm. This raises two questions: Does stronger VLM performance correlate with better VLA performance? Do VLM capabilities persist through adaptation to influence action predictions? To answer these questions, we introduce \\textbf{VLM-VLA}, a systematic study framework that connects VLM capabilities to downstream VLA performance. It comprises \\textbf{VLM-VLA-Bench}, a benchmark for manipulation-relevant VLM capabilities, and \\textbf{VLM-VLA-Analysis}, which combines correlation and intervention analyses. We evaluate VLMs' manipulation-relevant capabilities using our benchmark and train VLA policies with these models as backbones. We find that higher VLM scores can correspond to higher closed-loop success rates, suggesting that benchmark performance can help predict downstream VLA performance. To investigate the underlying mechanism, we use activation patching to show that counterfactual backbone features shift VLA action predictions toward their counterfactual counterparts. Moreover, a simple linear map from VLM channel locations associated with the selected capabilities partially predicts the locations of action-sensitive VLA channels. Together, our findings link VLM capabilities to downstream VLA performance and suggest that these capabilities persist through adaptation to shape action predictions.",
-        "url": "http://arxiv.org/abs/2612.05699v1"
       }
     ]
   }
