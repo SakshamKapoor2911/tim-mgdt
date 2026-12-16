@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-15T04:46:05.043594"
+    "timestamp": "2026-12-16T03:35:48.233614"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -50,6 +50,16 @@
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
       {
+        "title": "Interpretability (Propositional and Mechanistic) Needs Behavior",
+        "published_date": "2026-12-14",
+        "authors": [
+          "Daniel C. Friedman",
+          "Eamon Duede"
+        ],
+        "summary": "As LLMs become more capable, researchers have turned to ``under-the-hood'' methods, using mechanistic interpretability techniques to test whether LLMs learn and maintain internal representations that function as beliefs, desires, or intentions. We argue that, as currently practiced, attitude attributions drawn from these methods rest on insevere tests. By probing LLM representations in isolation, they remain insensitive to the ecological contexts in which such states are actually deployed, and so pass candidate representations through tests which rival hypotheses (e.g., acceptance rather than belief, trained disposition rather than desire, Plan B reasoning rather than commitment-failure) would pass equally well. What restores severity is systematic manipulation of the context in which the system is deployed and its behavior observed. Drawing inspiration from an influential critique in neuroscience, we propose what we call ``ecologically sensitive behavioral analysis'' (ESBA). Rather than defend an eliminativism about mechanistic tools, our proposal is that behavior is prior and constraining in a way that generates and disciplines the hypotheses that under-the-hood investigation then tests.",
+        "url": "http://arxiv.org/abs/2612.22864v1"
+      },
+      {
         "title": "CircuitPERTURB: certifying circuit claims in LLMs beyond their prompt set",
         "published_date": "2026-12-13",
         "authors": [
@@ -68,23 +78,6 @@
         ],
         "summary": "Large language models made it possible to design metaheuristics automatically. These automated algorithm design methods use these language models as a black-box variation operator. Unlike classical evolutionary operators, we do not know what information it uses or how to control it. In this work, we open this operator with mechanistic interpretability, reading and editing the model's activations while it generates optimization heuristics. We investigate what it knows, what it listens to and how to control it. We can read from the model's state of the code it writes, if a generated algorithm will crash or not (AUROC 0.85) and this transfers to an unseen problem. We also show that the models do not act on the score of a single parent, they mostly follow the parent code and the error trace in the prompt. Finally, we propose to steer the language model mechanistically to generate either more exploration or exploitation focused algorithms. Steering towards exploitation narrows the design space and lowers performance on MA-BBOB (-0.19 AOCC), while exploring after an unsteered start improves it. Which steering strength and direction help depends on the problem. Steering gives us a continuous parameter to control next to the prompt and the temperature.",
         "url": "http://arxiv.org/abs/2612.16837v1"
-      },
-      {
-        "title": "Do Internal Representations Reveal Hallucinations? Predictive, Geometric, and Intervention Evidence Across LLMs",
-        "published_date": "2026-12-07",
-        "authors": [
-          "Hansika Aredla",
-          "Shoaib Sadiq Salehmohamed",
-          "Jinal Prashant Thakkar",
-          "Shaik Mohammed Omar",
-          "Naveen Bera",
-          "Pulijala Sai Nikhila",
-          "Kondaguduru Abhiram",
-          "Shaik Gayaz Ali",
-          "Shalmali Ayachit"
-        ],
-        "summary": "Large language models (LLMs) can produce fluent answers that are factually unsupported, creating safety and reliability risks in scientific, educational, and decision-support settings. Existing hallucination detectors often depend on retrieval, repeated sampling, or external verification, increasing latency and deployment complexity. This paper tests whether factuality-relevant signals are already encoded in internal activations and can be read out with lightweight methods. We present a three-pillar multi-faceted empirical investigation --- predictive probing, exploratory neuron intervention analysis, and representational geometry --- using LLaMA-2-7B as a shared backbone across all three pillars. The predictive pillar trains compact MLP probes on final-layer summary features from LLaMA-2-7B (primary) and Qwen2.5-7B (secondary) on a combined 2,317-sample QA corpus. The LLaMA-2-7B detector reaches AUROC 0.8462 $\\pm$ 0.0082 (5-seed mean $\\pm$ std) under semantic-similarity pseudo-labels and retains AUROC 0.7731 on a held-out TruthfulQA native-label test split (full-subset pseudo-to-native gap 0.07), suggesting factuality-related signal beyond the single-reference pseudo-labeling oracle. The intervention pillar applies targeted LLaMA-2-7B neuron ablations, yielding exploratory evidence for depth-nonuniform ablation sensitivity concentrated at early and final layers. The geometric pillar finds a statistically above-chance but weak-to-moderate directional structure in LLaMA-2-7B final-layer embeddings (AUROC 0.624 $\\pm$ 0.032, permutation $p < 0.001$). Because all three pillars share LLaMA-2-7B, the observed cross-pillar alignment constitutes same-model convergent evidence under related but non-identical operationalizations, though dataset and label differences prevent a fully mechanistic interpretation.",
-        "url": "http://arxiv.org/abs/2612.11983v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
@@ -126,6 +119,19 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "Diagnosing and Mitigating Context-Induced Failures in Personal Object Recognition with Vision-Language Models",
+        "published_date": "2026-12-13",
+        "authors": [
+          "Parsa Razmara",
+          "Seyedarmin Azizi",
+          "Sajjad Ghiasvand",
+          "Ardalan Aryashad",
+          "Tina Khezresmaeilzadeh"
+        ],
+        "summary": "A user shows a visual assistant a photo of their object, says where they left it, and asks whether it is in a new photo. The remark is true but out of date, and it does not show which object in the new photo is theirs. People ignore it: in our study they still said \"yes\" to the moved object. Many vision-language models (VLMs) do not. We keep the photos fixed. The remark then makes the model worse at telling the user's moved object from a lookalike in the old spot in 59 of 64 pairs of 16 open VLMs and four datasets, including photos from real homes. Four of six closed models also say \"yes\" to the moved object less often. The cost remains when the remark comes from an earlier turn or a simulated memory, and unrelated remarks can hurt too, though usually less. Yet when asked whether the new photo shows the same object as the user's photo, seven models lose almost nothing. The failure depends on how the question is asked. We build two fixes on this. LoCo (Locate-then-Compare) has a localizer find the candidate and then a verifier, which we train on object pairs from videos, compare crops of the two objects. This removes nearly all of the cost on four datasets. PaST (Place-free STeering) is a lightweight fix inside the model, whose weights stay frozen. Activation patching traces much of the effect to a few attention heads, and PaST adds learned vectors to the middle layers. It is trained without any message that mentions a place and needs no second model call. Both fixes cut the cost to under half a point.",
+        "url": "http://arxiv.org/abs/2612.21065v1"
+      },
+      {
         "title": "More Than Meets the Eye: When Text Overrides Correct Visual Answers in Multimodal LLMs",
         "published_date": "2026-12-12",
         "authors": [
@@ -151,16 +157,6 @@
         ],
         "summary": "Vision-language models (VLMs) are widely deployed with 4-bit weights to satisfy memory constraints, but their safety is typically evaluated on unquantized 16-bit models. We investigate whether 4-bit quantization degrades visual representations or the language backbone's refusal mechanisms, and identify which multimodal inputs are most susceptible to failure. Across four VLMs and two safety benchmarks, post-training 4-bit methods (FP4, NF4, AWQ, and GPTQ) significantly increase unsafe response rates by up to 4.8 percentage points. Moreover, net safety changes obscure severe underlying verdict churn, flipping individual outcomes several times more often than stochastic baseline reruns. Component-level experiments show that safety loss is predominantly localized to the language backbone, while quantizing the vision encoder leaves safety largely unchanged in most models. Activation patching along the prompt agrees with this in Qwen and InternVL, where restoring 16-bit activations at text token positions repairs over 60\\% of safe-to-unsafe flips, more than twice the recovery achieved at image positions. Degradation is also strongly input-dependent: typographic attacks where harmful instructions are embedded as text within image flip to unsafe 1.7 to 3.2 times more frequently than purely depicted visual harm. A residual-stream rotation and a LoRA adapter, fitted to match the 16-bit model without safety labels, bring the unsafe rate of FP4 Qwen back to the 16-bit level or below. Keeping 0.8B parameters of attribution-selected modules in 16-bit brings the unsafe rate close to the 16-bit level. General multimodal capability is preserved after these interventions.",
         "url": "http://arxiv.org/abs/2612.17862v1"
-      },
-      {
-        "title": "ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models",
-        "published_date": "2026-12-10",
-        "authors": [
-          "Siyi Tang",
-          "Lei Zhang"
-        ],
-        "summary": "Efficient World Action Models (WAMs) generate robot actions from predictive representations without explicitly generating future video during inference, yet remain vulnerable to human imperceptible visual perturbations. Prior work reveals such vulnerability, but it remains unclear how attack-induced internal changes lead to action prediction errors. To bridge this gap, we propose ResWAM, a causal tracing method that tends to unveil the internal changes in efficient WAMs caused by adversarial attack. Specifically, we identify and locate key internal states through causal interventions, and restore the states via the proposed residual component analysis consisting of residual projection and residual removal. Extensive experiments show that restoring the key internal states identified by ResWAM significantly reduces action error, and removing only residual components is comparable to full restoration of these states in FastWAM and LightWAM. Closed-loop evaluation further indicates that key internal states restoration via residual components removal enable successful task execution under attacks, while a limitation is observed in the long-horizon setting, i.e., substantial action error reduction during execution do not always translate into task success. These findings provide causal insights into WAM robustness under visual adversarial perturbations.",
-        "url": "http://arxiv.org/abs/2612.16481v1"
       }
     ]
   }
