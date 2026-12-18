@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-17T14:58:27.741091"
+    "timestamp": "2026-12-18T14:49:14.788099"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -119,6 +119,19 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "Specific or Generic? Localising Order Effects in LLM Judgements Across Two Cognitive Paradigms",
+        "published_date": "2026-12-17",
+        "authors": [
+          "Sagar Uprety",
+          "Amit Kumar Jaiswal",
+          "Prayag Tiwari",
+          "Haiming Liu",
+          "Dawei Song"
+        ],
+        "summary": "Large Language Models are reported to reproduce human cognitive biases, but far less is known about how. We study this question through order effects: cases where a judgement changes when the same information is presented in a different order. A model whose behaviour matches a human order effect may be computing something like the human mechanism, or may simply be exhibiting a generic order effect unrelated to it. We examine two independent paradigms: Tversky and Gati's similarity judgements, where human ratings shift when the two items being compared are swapped, and a jury decision-making task, where the same defence evidence raises or lowers confidence in guilt depending on the prosecution case that precedes it. Across four open-weight models we measure both effects directly from the models' own rating distributions, then use the logit lens and activation patching to ask where in the network they arise. Each paradigm is paired with a control condition for which theory predicts no effect. The controls change every conclusion: interventions that would, reported alone, look like clean localisations of the bias respond just as strongly where no effect should exist, and most of the models' apparently human-like jury reversals turn out to be artefacts of measurement. We conclude that no intervention can be said to locate a bias until it has been shown to do nothing where the bias should be absent.",
+        "url": "http://arxiv.org/abs/2612.29082v1"
+      },
+      {
         "title": "Diagnosing and Mitigating Context-Induced Failures in Personal Object Recognition with Vision-Language Models",
         "published_date": "2026-12-13",
         "authors": [
@@ -146,17 +159,6 @@
         ],
         "summary": "A multimodal large language model (MLLM) can answer a question correctly from an image and then change its answer to the one given in a misleading note. We identify this phenomenon as Visual Overwrite. We then introduce EyeWitness to measure overwrites by pairing image-only and conflict responses for each of 12 models on 1,000 open-ended questions. A misleading note overwrites 15-77% of correct image-only answers across eight open models. When we compare questions that each model answers correctly with both the clear and blurred images, mild blur raises the mean overwrite rate from 41% to 55%. Verified edits that change the answer supported by the image reveal overwrites in both directions. Even on questions with an overwrite, adding the image generally shifts candidate scores toward the correct answer in seven of eight open models. In three models, activation patching most often restores a higher first-token logit for the correct answer than for the decoy when applied in late decoder layers. When the image-only answer is available as a candidate, contrast with a degraded image ranks the correct answer first on 64-99% of overwrite cases. Without that candidate, contrastive decoding still recovers 20-48% on three models. EyeWitness makes robustness to misleading text a measurable target for multimodal model development. Its paired tests can show whether training or decoding changes reduce overwrites and preserve gains from accurate notes.",
         "url": "http://arxiv.org/abs/2612.20239v1"
-      },
-      {
-        "title": "Where Does 4-Bit Quantization Break the Safety of Vision-Language Models?",
-        "published_date": "2026-12-11",
-        "authors": [
-          "Oitijhya Hoque",
-          "Tasinul Islam Ahon",
-          "Sheikh Azizul Hakim"
-        ],
-        "summary": "Vision-language models (VLMs) are widely deployed with 4-bit weights to satisfy memory constraints, but their safety is typically evaluated on unquantized 16-bit models. We investigate whether 4-bit quantization degrades visual representations or the language backbone's refusal mechanisms, and identify which multimodal inputs are most susceptible to failure. Across four VLMs and two safety benchmarks, post-training 4-bit methods (FP4, NF4, AWQ, and GPTQ) significantly increase unsafe response rates by up to 4.8 percentage points. Moreover, net safety changes obscure severe underlying verdict churn, flipping individual outcomes several times more often than stochastic baseline reruns. Component-level experiments show that safety loss is predominantly localized to the language backbone, while quantizing the vision encoder leaves safety largely unchanged in most models. Activation patching along the prompt agrees with this in Qwen and InternVL, where restoring 16-bit activations at text token positions repairs over 60\\% of safe-to-unsafe flips, more than twice the recovery achieved at image positions. Degradation is also strongly input-dependent: typographic attacks where harmful instructions are embedded as text within image flip to unsafe 1.7 to 3.2 times more frequently than purely depicted visual harm. A residual-stream rotation and a LoRA adapter, fitted to match the 16-bit model without safety labels, bring the unsafe rate of FP4 Qwen back to the 16-bit level or below. Keeping 0.8B parameters of attribution-selected modules in 16-bit brings the unsafe rate close to the 16-bit level. General multimodal capability is preserved after these interventions.",
-        "url": "http://arxiv.org/abs/2612.17862v1"
       }
     ]
   }
