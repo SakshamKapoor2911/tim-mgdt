@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-21T17:44:50.817776"
+    "timestamp": "2026-12-22T15:41:46.227784"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
@@ -50,6 +50,17 @@
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
       {
+        "title": "Revisiting and Expanding Circuit Overlap Metrics via a Compositional Penguins Task",
+        "published_date": "2026-12-21",
+        "authors": [
+          "Daniel Palamarchuk",
+          "Zhongzheng Xu",
+          "Sarah Wiegreffe"
+        ],
+        "summary": "Understanding whether large language models (LLMs) reuse circuit components/mechanisms across tasks is a central question in mechanistic interpretability. However, circuit overlap does not always predict the ability for one task to perform another, known as cross-task faithfulness (CTF), and comparisons across disparate tasks obscure whether this discrepancy reflects differences between task families, between tasks within a family, or variants of the same task. We introduce a novel penguin tracking benchmark spanning two task families, four tasks, and 144 minimum-difference variants to study circuit reuse under controlled task variation. We extend overlap metrics to include importance-weighted and unweighted intersection-over-union (IoU), recall, and Graph Edit Distance (GED). Directed and weighted metrics correlate more with CTF when comparing task variants, while IoU and GED are indistinguishable. Localized comparisons reveal components responsible for cross-task performance that whole-circuit overlap and CTF hide. Task-level differences, such as output format and entity tracking direction, alter early and late-layer overlap, with cross-circuit stitching identifying which layer-specific components causally impact cross-task performance. Together, these findings highlight the value of controlled task variation and localized, importance-aware circuit comparisons for understanding cross-task mechanism reuse.",
+        "url": "http://arxiv.org/abs/2612.35319v1"
+      },
+      {
         "title": "Interpretability (Propositional and Mechanistic) Needs Behavior",
         "published_date": "2026-12-14",
         "authors": [
@@ -69,15 +80,6 @@
         ],
         "summary": "Mechanistic interpretability explains LLM behavior through circuit claims, such as ``attention head 9.9 matters more than head 10.0''. Existing techniques give each component one importance score, measured on one prompt set. Yet on an LLM's real traffic, a different component can matter more. CircuitPERTURB checks a claim on every traffic mix the request logs allow. It certifies the claim, or abstains and names what to log next. With perturbation theory from quantum physics, it predicts how the pairing of clean and corrupted prompts changes a component's importance. At 7 billion parameters, its median error is 0.2--3%. We run 19 studies on dense and mixture-of-experts LLMs and vision transformers, with random, adversarial and real ChatGPT task mixes. On random and single-task mixes, activation and attribution patching name the wrong component in 16--75% of cases. Overall, CircuitPERTURB answers 87% of checkable cases, and only 0.3% are wrong.",
         "url": "http://arxiv.org/abs/2612.20402v1"
-      },
-      {
-        "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
-        "published_date": "2026-12-10",
-        "authors": [
-          "Niki van Stein"
-        ],
-        "summary": "Large language models made it possible to design metaheuristics automatically. These automated algorithm design methods use these language models as a black-box variation operator. Unlike classical evolutionary operators, we do not know what information it uses or how to control it. In this work, we open this operator with mechanistic interpretability, reading and editing the model's activations while it generates optimization heuristics. We investigate what it knows, what it listens to and how to control it. We can read from the model's state of the code it writes, if a generated algorithm will crash or not (AUROC 0.85) and this transfers to an unseen problem. We also show that the models do not act on the score of a single parent, they mostly follow the parent code and the error trace in the prompt. Finally, we propose to steer the language model mechanistically to generate either more exploration or exploitation focused algorithms. Steering towards exploitation narrows the design space and lowers performance on MA-BBOB (-0.19 AOCC), while exploring after an unsteered start improves it. Which steering strength and direction help depends on the problem. Steering gives us a continuous parameter to control next to the prompt and the temperature.",
-        "url": "http://arxiv.org/abs/2612.16837v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
@@ -119,6 +121,33 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "Where Safety Lives in Joint Attention: Localizing and Suppressing Unsafe Content in Multimodal Diffusion Transformers",
+        "published_date": "2026-12-21",
+        "authors": [
+          "Wenchao Zhang",
+          "Dongjie Zhang",
+          "Wangjia Yu",
+          "Yimeng Zhou",
+          "Jizhong Han",
+          "Wei Mi",
+          "Xiaodan Zhang",
+          "Yangfan Zhou",
+          "Longtao Huang"
+        ],
+        "summary": "Multimodal Diffusion Transformers (MM-DiTs) have become a strong foundation for text-to-image generation, yet they can still produce unsafe content. Existing safety methods are primarily designed for U-Net diffusion models, where explicit cross-attention offers a natural interface for locating and editing unsafe concepts. In contrast, MM-DiTs instead mix text and image tokens through joint attention, leaving it unclear where unsafe semantics are represented and which components should be edited. To address this gap, we study safety in MM-DiTs from a localize-then-align perspective: we first use activation patching to identify the joint-attention components that control unsafe generation, and then restrict safety fine-tuning to them. Our analysis reveals that control over unsafe generation is highly localized. Across joint-attention components, the key-value (content-transport) projections are the most effective intervention targets, and patching them in only a few critical transformer blocks steers generation toward safe content nearly as effectively as patching all blocks. We then use this localization to guide safety fine-tuning. The text-side key-value projections prove to be the most reliable alignment target across multiple MM-DiT backbones and harm categories, so we restrict fine-tuning to them within their critical blocks. On SD3-M, this localized alignment matches or surpasses global fine-tuning on three of five safety benchmarks while better preserving benign quality with only a fraction of the trainable parameters, and it remains competitive with prior safety methods. These results provide mechanistic insight into where unsafe generation is controlled in MM-DiTs, together with a targeted, parameter-efficient strategy for safety alignment.",
+        "url": "http://arxiv.org/abs/2612.34704v1"
+      },
+      {
+        "title": "Beyond Visual Recognition: Image-Defined Traversal in Vision-Language Models",
+        "published_date": "2026-12-21",
+        "authors": [
+          "Clara Petrova",
+          "Marin Solja\u010di\u0107"
+        ],
+        "summary": "We investigate image-defined traversal through tasks that vary in how readily their visual instructions can be verbalized and how far their processing orders depart from conventional spatial traversal. Our behavioral tasks range from glyph-conditioned branching to visual-key retrieval, symbolic traversal, and non-raster processing of natural-image grids. In behavioral evaluations, Gemini 3.1 Pro exhibits traversal failures despite strong recognition of individual visual elements. Mechanistic experiments with the open-weight Qwen3.6-27B reveal that increasing visual density substantially impairs ordinal judgments despite preserved object localization. Activation patching further reveals that visual information encoded in prompt coordinates exerts greater influence during high-jump than raster traversal. Blocking direct visual access during generation reduces this difference. Our findings suggest that VLM failures arise not only from limitations in visual perception, but also from difficulties adapting how visual information is accessed and used.",
+        "url": "http://arxiv.org/abs/2612.33940v1"
+      },
+      {
         "title": "Specific or Generic? Localising Order Effects in LLM Judgements Across Two Cognitive Paradigms",
         "published_date": "2026-12-17",
         "authors": [
@@ -130,35 +159,6 @@
         ],
         "summary": "Large Language Models are reported to reproduce human cognitive biases, but far less is known about how. We study this question through order effects: cases where a judgement changes when the same information is presented in a different order. A model whose behaviour matches a human order effect may be computing something like the human mechanism, or may simply be exhibiting a generic order effect unrelated to it. We examine two independent paradigms: Tversky and Gati's similarity judgements, where human ratings shift when the two items being compared are swapped, and a jury decision-making task, where the same defence evidence raises or lowers confidence in guilt depending on the prosecution case that precedes it. Across four open-weight models we measure both effects directly from the models' own rating distributions, then use the logit lens and activation patching to ask where in the network they arise. Each paradigm is paired with a control condition for which theory predicts no effect. The controls change every conclusion: interventions that would, reported alone, look like clean localisations of the bias respond just as strongly where no effect should exist, and most of the models' apparently human-like jury reversals turn out to be artefacts of measurement. We conclude that no intervention can be said to locate a bias until it has been shown to do nothing where the bias should be absent.",
         "url": "http://arxiv.org/abs/2612.29082v1"
-      },
-      {
-        "title": "Diagnosing and Mitigating Context-Induced Failures in Personal Object Recognition with Vision-Language Models",
-        "published_date": "2026-12-13",
-        "authors": [
-          "Parsa Razmara",
-          "Seyedarmin Azizi",
-          "Sajjad Ghiasvand",
-          "Ardalan Aryashad",
-          "Tina Khezresmaeilzadeh"
-        ],
-        "summary": "A user shows a visual assistant a photo of their object, says where they left it, and asks whether it is in a new photo. The remark is true but out of date, and it does not show which object in the new photo is theirs. People ignore it: in our study they still said \"yes\" to the moved object. Many vision-language models (VLMs) do not. We keep the photos fixed. The remark then makes the model worse at telling the user's moved object from a lookalike in the old spot in 59 of 64 pairs of 16 open VLMs and four datasets, including photos from real homes. Four of six closed models also say \"yes\" to the moved object less often. The cost remains when the remark comes from an earlier turn or a simulated memory, and unrelated remarks can hurt too, though usually less. Yet when asked whether the new photo shows the same object as the user's photo, seven models lose almost nothing. The failure depends on how the question is asked. We build two fixes on this. LoCo (Locate-then-Compare) has a localizer find the candidate and then a verifier, which we train on object pairs from videos, compare crops of the two objects. This removes nearly all of the cost on four datasets. PaST (Place-free STeering) is a lightweight fix inside the model, whose weights stay frozen. Activation patching traces much of the effect to a few attention heads, and PaST adds learned vectors to the middle layers. It is trained without any message that mentions a place and needs no second model call. Both fixes cut the cost to under half a point.",
-        "url": "http://arxiv.org/abs/2612.21065v1"
-      },
-      {
-        "title": "More Than Meets the Eye: When Text Overrides Correct Visual Answers in Multimodal LLMs",
-        "published_date": "2026-12-12",
-        "authors": [
-          "Pinqiao Wang",
-          "Daiqing Qi",
-          "Wenhao Zhang",
-          "Lehan Yang",
-          "Tianlong Wang",
-          "Yiqing Yang",
-          "Hanzhang Yuan",
-          "Sheng Li"
-        ],
-        "summary": "A multimodal large language model (MLLM) can answer a question correctly from an image and then change its answer to the one given in a misleading note. We identify this phenomenon as Visual Overwrite. We then introduce EyeWitness to measure overwrites by pairing image-only and conflict responses for each of 12 models on 1,000 open-ended questions. A misleading note overwrites 15-77% of correct image-only answers across eight open models. When we compare questions that each model answers correctly with both the clear and blurred images, mild blur raises the mean overwrite rate from 41% to 55%. Verified edits that change the answer supported by the image reveal overwrites in both directions. Even on questions with an overwrite, adding the image generally shifts candidate scores toward the correct answer in seven of eight open models. In three models, activation patching most often restores a higher first-token logit for the correct answer than for the decoy when applied in late decoder layers. When the image-only answer is available as a candidate, contrast with a degraded image ranks the correct answer first on 64-99% of overwrite cases. Without that candidate, contrastive decoding still recovers 20-48% on three models. EyeWitness makes robustness to misleading text a measurable target for multimodal model development. Its paired tests can show whether training or decoding changes reduce overwrites and preserve gains from accurate notes.",
-        "url": "http://arxiv.org/abs/2612.20239v1"
       }
     ]
   }
