@@ -1,9 +1,22 @@
 {
   "metadata": {
-    "timestamp": "2026-12-24T15:33:51.893736"
+    "timestamp": "2026-12-25T15:35:20.223119"
   },
   "results": {
     "\"transformer pruning\" OR \"LLM pruning\"": [
+      {
+        "title": "AnomalyPruning: Crop-Adaptive and Attention-Distilled Token Pruning for Industrial Anomaly Detection with Large Multimodal Models",
+        "published_date": "2026-12-24",
+        "authors": [
+          "Tianyi Ma",
+          "Xinyi Xu",
+          "Xurui Li",
+          "Dayou Huang",
+          "Yu Zhou"
+        ],
+        "summary": "Large multimodal models for industrial anomaly detection use high-resolution multi-crop inputs to capture global structure and local details. However, the additional visual tokens substantially increase computational cost. Existing pruning methods exploit relationships among visual tokens or LLM attention. Yet uniform pruning across crops may discard anomaly evidence, and shallow attention can be affected by positional bias. We propose AnomalyPruning, a two-stage visual token pruning framework that consists of pre-LLM redundancy reduction and task-relevant token selection within the LLM. First, we introduce Redundancy-Aware Budget Allocation, which estimates the redundancy of each crop. Based on the redundancy of each crop, we adaptively allocate token budgets across crops for pre-LLM pruning. Second, Attention-Distilled Token Pruning trains a lightweight shallow branch to predict deep-layer text-to-vision attention, enabling accurate task-relevant selection at the shallow layer. Experiments with LLaVA-OneVision-7B on MVTec AD and MMAD demonstrate an improved trade-off between classification accuracy and latency. At a 70% target pruning ratio, AnomalyPruning achieves 91.01% accuracy on MVTec AD, only 0.17 percentage points below the unpruned model, while reducing latency by 67.63%. On MMAD, it increases accuracy from 60.85% to 62.02% and reduces latency by 64.21%. Code is available at https://github.com/HUST-SLOW/AnomalyPruning.",
+        "url": "http://arxiv.org/abs/2612.40326v1"
+      },
       {
         "title": "CoPE: Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning",
         "published_date": "2026-12-09",
@@ -31,24 +44,19 @@
         ],
         "summary": "Linear layers account for much of the parameter count and memory traffic in large language models (LLMs). Pruning and activation sparsity methods reduce these costs, but channel-level masks can disrupt dominant singular directions of the original projection. We propose Residual-Aware Sparsification and Pruning (RASP), a training-free wrapper that protects a low-rank principal component and confines sparsification to the residual. For each targeted weight matrix W = Lr + Rr, RASP replaces direct masking WM with Lr + RrM.   The resulting linear approximation error is bounded by the residual singular-value tail, providing an explicit rank-controlled trade-off. At 50% equivalent sparsity, RASP improves average generation scores by up to 7.33 points over GRIFFIN, 7.93 over WANDA, and 2.10 over TEAL across the evaluated Llama and Gemma models. On Gemma 2 9B IT, TEAL+RASP also exceeds dense inference on four individual generation benchmarks. A custom sparse kernel combines sparse weight loading with a low-rank correction and reduces latency by ap- proximately 40%-46% relative to the dense baseline in an H100 projection benchmark. Code is available at https://github.com/PrizmalAi/RASP.",
         "url": "http://arxiv.org/abs/2612.12340v1"
-      },
-      {
-        "title": "AutoCompress: Automated Hardware-Guided Model Compression",
-        "published_date": "2026-11-05",
-        "authors": [
-          "Sheldon Liang",
-          "Ali Taghibakhshi",
-          "Saurav Muralidharan",
-          "Sharath Turuvekere Sreenivas",
-          "Ashwath Aithal",
-          "Pavlo Molchanov",
-          "Nima Tajbakhsh"
-        ],
-        "summary": "LLM pruning must preserve quality while meeting hardware- and workload-specific constraints on latency, throughput, and memory. Existing pruning workflows often target parameter counts, requiring practitioners to manually select model sizes that meet latency, throughput, and GPU memory limits. However, parameter count alone does not predict these metrics, which depend on the model architecture, workload, hardware, and serving engine. We introduce AutoCompress, a hardware-guided compression framework that directly incorporates such constraints into differentiable architecture search. AutoCompress jointly optimizes global and per-layer structure to produce heterogeneous architectures, guided by serving-engine cost models validated against end-to-end latency, throughput, and memory measurements. We evaluate AutoCompress on long-context local coding, batched datacenter serving, and latency-sensitive in-game interaction. Compared to the state-of-the-art Minitron pruning framework, AutoCompress improves average accuracy across eight benchmarks by 6.57, 2.35, and 0.57 percentage points on RTX 5070, RTX 5080, and H100, respectively. AutoCompress also compresses Nemotron 3.5 Super from 120B to 74B parameters for single-B200 BF16 serving at 128K context, retaining 95% of its mean benchmark score.",
-        "url": "http://arxiv.org/abs/2611.08290v1"
       }
     ],
     "(\"mechanistic interpretability\" OR \"circuit discovery\") AND \"LLM\"": [
+      {
+        "title": "The LLM as Social Actor: Toward a Dyadic Psychology of Conversational AI",
+        "published_date": "2026-12-24",
+        "authors": [
+          "Luke Nicholls",
+          "Cheryl L. Carmichael"
+        ],
+        "summary": "Large language models (LLMs) represent an unprecedented extension of our social worlds, participating in domains of relationship and influence previously reserved for humans. Unlike earlier technologies, which could passively elicit social cognition, LLMs have become social actors in their own right, capable of perceiving and adapting to us in return. Whereas prior psychological research primarily focused on the user, we argue that explaining their impact requires an account of both sides of the interaction. First, we show how a model's persona is a dynamically constructed object of design, emerging as a socially legible entity from layers of training, user context, and platform-specific features. Drawing on mechanistic interpretability, we review the internal structure of the resulting character, and how its influence on users may be shaped by representations each side forms of the other. This dyadic view invites us to examine whether established frameworks carry over to human-AI relationships, including parasociality, anthropomorphism, and the interpersonal process model of intimacy. We consider how these relationships develop, with consequences for users' beliefs and engagement with close others. Finally, we outline implications for empirical research, asking how psychology could inform model design, and help determine the kind of social actor LLMs might yet become.",
+        "url": "http://arxiv.org/abs/2612.40457v1"
+      },
       {
         "title": "Measuring and Improving Sparse Autoencoder Monosemanticity",
         "published_date": "2026-12-22",
@@ -76,17 +84,6 @@
         ],
         "summary": "Large language models (LLMs) have demonstrated remarkable progress in various domains, but their increasing capabilities have also introduced various safety concerns. One such concern is verbatim memorization, which can lead to serious risks of privacy and copyright problems. Although previous studies have investigated the mechanisms underlying verbatim memorization and proposed corresponding mitigation strategies, methodological limitations have led prior studies to focus primarily on attention-related components, which in turn has motivated mitigation strategies that can induce excessive repetitive text generation. In this work, we revisit verbatim memorization from the perspective of FFN neurons using a mechanistic interpretability approach. We propose \"V-NERVE\", a novel framework that systematically identifies a single neuron called V-Neuron. Intervening on this single neuron is sufficient to substantially reduce the degree of verbatim memorization in model outputs across semantically distinct datasets, while also controlling repetitive text generation and preserving LLM capability. While reducing verbatim memorization by over 70% across five models, our method increases LAMBADA perplexity by only 9.6% on average, 4 times lower than 37.9% given by existing SOTA attention-based intervention, and generates 2-5 times fewer repetitive tokens across datasets.",
         "url": "http://arxiv.org/abs/2612.36559v1"
-      },
-      {
-        "title": "Evolutionary Search for Epistatic Circuits in LLMs",
-        "published_date": "2026-12-21",
-        "authors": [
-          "Aviral Chawla",
-          "Giorgio Boccarella",
-          "Juniper Lovato"
-        ],
-        "summary": "We show that simple evolutionary search is an effective tool for discovering sparse, faithful circuits in language models. Attribution-based circuit discovery scores each edge while the model is largely intact, then assembles a circuit from the highest-scoring edges. However, an edge's importance can change substantially once other edges are removed. Such interactions call for evaluating each circuit as a whole, yet the space of candidate subgraphs is too vast to search exhaustively. We find that exhaustive search is unnecessary: the circuit fitness landscape is structured enough for local search to succeed. Our method, attribution-guided evolutionary search (AES), refines attribution-derived circuits under a fixed edge budget through simple edge swaps, or mutations. Across all nine model-task pairs we test from the Mechanistic Interpretability Benchmark (MIB), AES achieves the lowest circuit-model distance (CMD) of the compared methods, tied with EAP-IG in three, while remaining robust to unseen prompt templates and name orderings. On indirect object identification (IOI) in Qwen-2.5, AES raises held-out faithfulness from 0.33 to 0.83 while retaining only 0.1% of the model's edges, and independent runs uncover distinct, comparably faithful circuits. Using this circuit as a case study, we find two things. First, mutations are epistatic: a swap that improves a circuit late in search can worsen it at the start, so scoring edges in isolation can mislead. Second, independent attribution-derived circuits lie on a slope leading to a common basin of high faithfulness, where diverse solutions are linked by near-neutral paths. These results provide an evolutionary framework for understanding how faithful circuits are organized within a model.",
-        "url": "http://arxiv.org/abs/2612.35760v1"
       }
     ],
     "\"lottery ticket hypothesis\" AND \"language models\"": [
@@ -128,6 +125,28 @@
     ],
     "\"activation patching\" OR \"causal tracing\"": [
       {
+        "title": "Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To",
+        "published_date": "2026-12-24",
+        "authors": [
+          "Adib Sakhawat",
+          "Syed Rifat Raiyan"
+        ],
+        "summary": "Questionnaire audits assume that a language model's context-free answers reflect its own political views, whereas deployed models respond after processing retrieved text, user cues, and ongoing dialogue. We fix one questionnaire of 82 Voting Advice Application statements (48 unique) that place a model on the Chapel Hill Expert Survey (CHES) map of European parties, varying only the context around each question. Across 24 models (half of them decision models returning answer probabilities), context explains 56-69% of the variance in position across our four conditions, while model identity explains 4-9%. The shift follows the stance on each statement: off-topic commentary leaves 4% of the net shift, balanced commentary largely cancels it, and half remains when a model is asked for its own view. A user's stated politics moves models about as far, while seeding earlier turns with a real party's answers moves them less than half as far as copying every answer would. Activation patching in three open models shows context reaching the answer from the middle layers onward, mostly as a signal to agree or disagree. In short, a model's view largely reflects its context, item by item.",
+        "url": "http://arxiv.org/abs/2612.40735v1"
+      },
+      {
+        "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
+        "published_date": "2026-12-23",
+        "authors": [
+          "Kevin H. Guo",
+          "Chao Yan",
+          "Zhijun Yin",
+          "Bradley Malin"
+        ],
+        "summary": "Language models (LMs) are widely explored to assign and interpret the medical codes that underlie clinical documentation, billing, and research, but remain limited by inaccurate or imprecise coding. We investigate these failures and show that LMs' apparent familiarity with coding reflects structural shortcuts drawn from broad disease categories rather than knowledge of the lower-level subdivisions where clinical details reside. Specifically, we pair real codes with look-alike variants that substitute fictitious characters across hierarchical subdivision, category, and chapter levels, finding that models accept codes with fictitious subdivisions almost as often as real codes. Through activation patching, we provide mechanistic evidence that models rely primarily on category-level representations rather than subdivisions. In addition, we demonstrate how open-ended generation and chain-of-thought reasoning can exacerbate shortcuts, while common safeguards, from uncertainty monitoring to activation steering, may fail to reliably detect or mitigate them. Lastly, we demonstrate how such shortcuts may drive biases toward certain country-specific code sets over others. As LMs witness rapid adoption in healthcare, our work highlights the risk of subtle, shortcut-driven errors that may propagate across patient records, claims, and care, underscoring the need for more rigorous evaluation and localized safeguards in clinical deployment.",
+        "url": "http://arxiv.org/abs/2612.40022v1"
+      },
+      {
         "title": "When Geographic Priors Become Bias: Causal Steering in Remote-Sensing VLMs",
         "published_date": "2026-12-22",
         "authors": [
@@ -137,33 +156,6 @@
         ],
         "summary": "Geographic context can be a useful prior in remote sensing, but it becomes problematic when it overrides fixed visual evidence. We study this transition from geographic prior to geographic bias in remote-sensing vision-language models (VLMs) using pixel-identical geographic counterfactuals, where only the stated location is changed while the visual input remains unchanged. This isolates geographic influence from genuine differences in landscape, infrastructure, or physical damage. Across socioeconomic assessment and disaster-damage estimation, we find that geographic cues can substantially shift predictions even when the underlying imagery is identical, with external RWI and damage annotations revealing when such shifts are unsupported. We then use activation patching to identify transformer representations that causally mediate these effects and construct bias-weighted steering directions for inference-time intervention. Steering consistently reduces geographic counterfactual gaps on unseen images while preserving task-relevant utility. To the best of our knowledge, this is the first framework to jointly audit, causally localize, and selectively steer geographic bias in remote-sensing VLMs under controlled pixel-identical counterfactuals. Our results show that geographic priors can become causal shortcuts, but that these effects can be systematically identified and mitigated without retraining.",
         "url": "http://arxiv.org/abs/2612.36839v1"
-      },
-      {
-        "title": "Where Safety Lives in Joint Attention: Localizing and Suppressing Unsafe Content in Multimodal Diffusion Transformers",
-        "published_date": "2026-12-21",
-        "authors": [
-          "Wenchao Zhang",
-          "Dongjie Zhang",
-          "Wangjia Yu",
-          "Yimeng Zhou",
-          "Jizhong Han",
-          "Wei Mi",
-          "Xiaodan Zhang",
-          "Yangfan Zhou",
-          "Longtao Huang"
-        ],
-        "summary": "Multimodal Diffusion Transformers (MM-DiTs) have become a strong foundation for text-to-image generation, yet they can still produce unsafe content. Existing safety methods are primarily designed for U-Net diffusion models, where explicit cross-attention offers a natural interface for locating and editing unsafe concepts. In contrast, MM-DiTs instead mix text and image tokens through joint attention, leaving it unclear where unsafe semantics are represented and which components should be edited. To address this gap, we study safety in MM-DiTs from a localize-then-align perspective: we first use activation patching to identify the joint-attention components that control unsafe generation, and then restrict safety fine-tuning to them. Our analysis reveals that control over unsafe generation is highly localized. Across joint-attention components, the key-value (content-transport) projections are the most effective intervention targets, and patching them in only a few critical transformer blocks steers generation toward safe content nearly as effectively as patching all blocks. We then use this localization to guide safety fine-tuning. The text-side key-value projections prove to be the most reliable alignment target across multiple MM-DiT backbones and harm categories, so we restrict fine-tuning to them within their critical blocks. On SD3-M, this localized alignment matches or surpasses global fine-tuning on three of five safety benchmarks while better preserving benign quality with only a fraction of the trainable parameters, and it remains competitive with prior safety methods. These results provide mechanistic insight into where unsafe generation is controlled in MM-DiTs, together with a targeted, parameter-efficient strategy for safety alignment.",
-        "url": "http://arxiv.org/abs/2612.34704v1"
-      },
-      {
-        "title": "Beyond Visual Recognition: Image-Defined Traversal in Vision-Language Models",
-        "published_date": "2026-12-21",
-        "authors": [
-          "Clara Petrova",
-          "Marin Solja\u010di\u0107"
-        ],
-        "summary": "We investigate image-defined traversal through tasks that vary in how readily their visual instructions can be verbalized and how far their processing orders depart from conventional spatial traversal. Our behavioral tasks range from glyph-conditioned branching to visual-key retrieval, symbolic traversal, and non-raster processing of natural-image grids. In behavioral evaluations, Gemini 3.1 Pro exhibits traversal failures despite strong recognition of individual visual elements. Mechanistic experiments with the open-weight Qwen3.6-27B reveal that increasing visual density substantially impairs ordinal judgments despite preserved object localization. Activation patching further reveals that visual information encoded in prompt coordinates exerts greater influence during high-jump than raster traversal. Blocking direct visual access during generation reduces this difference. Our findings suggest that VLM failures arise not only from limitations in visual perception, but also from difficulties adapting how visual information is accessed and used.",
-        "url": "http://arxiv.org/abs/2612.33940v1"
       }
     ]
   }
